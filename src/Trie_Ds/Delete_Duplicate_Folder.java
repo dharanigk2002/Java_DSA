@@ -47,7 +47,7 @@ public class Delete_Duplicate_Folder {
     private Map<String, Integer> freq;
     public List<List<String>> deleteDuplicateFolder(List<List<String>> paths) {
         root=new Node("/");
-        freq=new HashMap();
+        freq=new HashMap<>();
         for(List<String> nodes:paths)
             insert(nodes);
         generateSignature(root);
@@ -63,7 +63,7 @@ public class Delete_Duplicate_Folder {
             ds.add(child.name);
             list.add(new ArrayList<>(ds));
             print(child, list, ds);
-            ds.remove(ds.size()-1);
+            ds.removeLast();
         }
     }
 
@@ -91,7 +91,7 @@ public class Delete_Duplicate_Folder {
     }
 
     private void markDuplicates(Node node) {
-        List<String> list=new ArrayList(node.children.keySet());
+        List<String> list=new ArrayList<>(node.children.keySet());
         Collections.sort(list);
         for(String s:list) {
             Node child=node.children.get(s);
