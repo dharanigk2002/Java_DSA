@@ -6,7 +6,7 @@ Return the number of pairs of different nodes that are unreachable from each oth
 https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/description/
 */
 
-class DSU {
+static class DSU {
     int[] parent, size;
     DSU(int n) {
         parent=new int[n];
@@ -16,10 +16,10 @@ class DSU {
             size[i]=1;
         }
     }
-    boolean union(int u, int v) {
+    void union(int u, int v) {
         int pu=find(u), pv=find(v);
         if(pu==pv)
-            return true;
+            return;
         if(size[pu]>size[pv]) {
             parent[pv]=pu;
             size[pu]+=size[pv];
@@ -28,7 +28,6 @@ class DSU {
             parent[pu]=pv;
             size[pv]+=size[pu];
         }
-        return false;
     }
     int find(int node) {
         if(node==parent[node])
@@ -38,7 +37,7 @@ class DSU {
 }
 
 public long countPairs(int n, int[][] edges) {
-    DSU ds=new DSU(n);
+    DSU ds= new DSU(n);
     for(int[] e:edges)
         ds.union(e[0], e[1]);
     long pairs=0, total=0;
