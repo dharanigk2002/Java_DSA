@@ -39,7 +39,7 @@ private void insert(String s, int cost) {
     node.out.add(new int[]{s.length(), cost});
 }
 private void buildFailure() {
-    Queue<Node> q=new LinkedList();
+    Queue<Node> q=new LinkedList<>();
     root.fail=root;
     for(int i=0;i<26;i++) {
         if(root.child[i]!=null) {

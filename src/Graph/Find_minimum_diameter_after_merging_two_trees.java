@@ -28,7 +28,7 @@ private int getDia(int[][] edges) {
     return bfs(adj, farthest)[1];
 }
 private int[] bfs(List<List<Integer>> adj, int start) {
-    Queue<Integer> q=new LinkedList();
+    Queue<Integer> q=new LinkedList<>();
     int n=adj.size();
     boolean[] visited=new boolean[n];
     visited[start]=true;

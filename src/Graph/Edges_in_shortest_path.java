@@ -11,11 +11,11 @@ https://leetcode.com/problems/find-edges-in-shortest-paths/description/
 */
 
 public boolean[] findAnswer(int n, int[][] edges) {
-    List<List<int[]>> adj=new ArrayList();
+    List<List<int[]>> adj=new ArrayList<>();
     int m=edges.length;
     boolean[] ans=new boolean[m];
     for(int i=0;i<n;i++)
-        adj.add(new ArrayList());
+        adj.add(new ArrayList<>());
     for(int[] edge:edges) {
         adj.get(edge[0]).add(new int[]{edge[1], edge[2]});
         adj.get(edge[1]).add(new int[]{edge[0], edge[2]});

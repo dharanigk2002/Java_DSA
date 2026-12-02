@@ -22,7 +22,7 @@ class Node {
     }
 }
 
-private Node root=new Node();
+private final Node root=new Node();
 int countPrefixSuffix(String[] words) {
     int ans=0;
     int n=words.length;
@@ -32,7 +32,7 @@ int countPrefixSuffix(String[] words) {
                 ans++;
     return ans;
 }
-// Prefix means word/character should occur at beginning of another word. Suffix is vice-versa of prefix
+// Prefix means word/character should occur at beginning of another word. Suffix is vice versa of prefix
 // Intuition: Get first and last character. Make hash out of it by (first*128+last). Increment the count at the end of word.
 long countPrefixSuffixPairs(String[] words) {
     long ans=0;

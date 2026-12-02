@@ -39,7 +39,7 @@ public int numberOfGoodPaths(int[] vals, int[][] edges) {
                 if(active[nei])
                     ds.union(node, nei);
         }
-        Map<Integer, Integer> freq=new HashMap();
+        Map<Integer, Integer> freq=new HashMap<>();
         for(int node:list)
             freq.merge(ds.find(node), 1, Integer::sum);
         for(int val:freq.values()) {
